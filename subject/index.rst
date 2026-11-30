@@ -11,6 +11,7 @@ Subject Specific User Guides
    emmc_layout_customization
    nand_customization
    dvfs_user_guide
+   enable_12_5mv_pmic
    sl2610_devfreq_manual_test_guide
    power_measurement
    power_modes
@@ -47,7 +48,7 @@ Subject Specific User Guides
    remote_display
    astra_mcu_sdk_ddr_customization_guide
    generating_sbom
-
+   switch_bt_stack
 
 The following guides provide additional details on a specific subject or module.
 
@@ -64,6 +65,8 @@ The following guides provide additional details on a specific subject or module.
 - :doc:`nand_customization`
 
 - :doc:`dvfs_user_guide`
+
+- :doc:`enable_12_5mv_pmic`
 
 - :doc:`sl2610_devfreq_manual_test_guide`
 
@@ -136,3 +139,5 @@ The following guides provide additional details on a specific subject or module.
 - :doc:`astra_mcu_sdk_ddr_customization_guide`
 
 - :doc:`generating_sbom`
+
+- :doc:`switch_bt_stack`
