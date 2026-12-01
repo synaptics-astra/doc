@@ -2101,29 +2101,8 @@ can be used to set variables, or flash the eMMC and internal SPI flash.
 Generating Bootable SD Card Images
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Creating a bootable SD card requires converting an existing image into a format suitable for writing
-to the SD card. SD card images can be created at build time starting with release **scarthgap_6.12_v2.6.0**.
+SD card images are created at build time starting with release **scarthgap_6.12_v2.6.0**.
 See :ref:`building_sd_card_images` for instructions on how to generate a ``wic.zip`` image with Yocto.
-
-You can also convert prebuilt release images with the ``gen_sd.sh`` script from within the image directory.
-You can find the ``gen_sd.sh`` script on `GitHub <https://github.com/synaptics-astra/build/blob/#release#/tools/bin/gen_sd.sh>`__.
-Click the **Download Raw File** to download the script. The script runs in a Linux environment with the
-``mkfs.ext4``, ``gzip``, ``gdisk``, and ``sgdisk`` utilties installed.
-
-.. figure:: media/download_gen_sd.png
-
-    Downloading gen_sd.sh from GitHub
-
-.. figure:: media/start_gen_sd.png
-
-    Running gen_sd.sh from within the prebuilt V1.0.0 eMMCimg directory
-
-During the conversion ``gen_sd.sh`` will create the new file ``SD.img``. This is the new image file which
-will be written to the SD card.
-
-.. figure:: media/end_gen_sd.png
-
-    After gen_sd.sh completed
 
 .. _writing_bootable_images_to_sd_card:
 
