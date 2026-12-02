@@ -64,10 +64,11 @@ Offset       Size               Name
 Flashing SPI Images with Astra Update
 -------------------------------------
 
-Astra Update can boot U-Boot over the USB interface and then flash the SPI images. Astra Update uses the ``manifest.yaml``
-file to know which files to flash and what addresses to program the images. A default ``manifest.yaml`` is created for all
-SPI images. But, it only contains the default ``spi_suboot.bin`` used to update the bootloader. Please add the ``boot.subimg``
-entry to flash the Linux image. Also, you can customize the ``spi_suboot.bin``.
+Astra Update can boot U-Boot over USB and then flash SPI images. It uses the ``manifest.yaml`` file
+to determine which files to flash and the addresses at which to program them. For SPI images from
+**scarthgap_6.12_v2.7.0** onward, a default ``manifest.yaml`` is provided. By default, it includes
+only ``spi_suboot.bin``, which updates the bootloader. To flash the Linux image, add a ``boot.subimg``
+entry to the manifest. You can also customize the ``spi_suboot.bin`` entry.
 
 Example ``manifest.yaml`` file for flashing on SL2610:
 
