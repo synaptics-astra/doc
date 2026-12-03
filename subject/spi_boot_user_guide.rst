@@ -64,8 +64,11 @@ Offset       Size               Name
 Flashing SPI Images with Astra Update
 -------------------------------------
 
-Astra Update can boot U-Boot over the USB interface and then flash the SPI images. Astra Update will need a ``manifest.yaml``
-file to know which files to flash and what addresses to program the images. Create this file inside of the spiBOOTimg directory.
+Astra Update can boot U-Boot over USB and then flash SPI images. It uses the ``manifest.yaml`` file
+to determine which files to flash and the addresses at which to program them. For SPI images from
+**scarthgap_6.12_v2.7.0** onward, a default ``manifest.yaml`` is provided. By default, it includes
+only ``spi_suboot.bin``, which updates the bootloader. To flash the Linux image, add a ``boot.subimg``
+entry to the manifest. You can also customize the ``spi_suboot.bin`` entry.
 
 Example ``manifest.yaml`` file for flashing on SL2610:
 
@@ -97,36 +100,6 @@ Example ``manifest.yaml`` file for flashing on SL2610:
             erase_second_start_address: 0x11f0000
             erase_second_length: 0xE00000
 
-Example ``manifest.yaml`` file for flashing on SL1680:
-
-::
-
-    image_type: spi
-    chip: sl1680
-    board: rdk
-    reset: enable
-
-    images:
-        spi_suboot.bin:
-            read_address: 0x10000000
-            write_first_copy_address: 0xf0000000
-            write_second_copy_address: 0xf0200000
-            write_length: 0x1f0000
-            erase_first_start_address: 0xf0000000
-            erase_first_length: 0xf01fffff
-            erase_second_start_address: 0xf0200000
-            erase_second_length: 0xf03fffff
-
-        boot.subimg:
-            read_address: 0x10000000
-            write_first_copy_address: 0xf0400000
-            write_second_copy_address: 0xf1200000
-            write_length: 0xd0c990
-            erase_first_start_address: 0xf0400000
-            erase_first_length: 0xf11fffff
-            erase_second_start_address: 0xf1200000
-            erase_second_length: 0xf1ffffff
-
 .. note::
 
     Delete the ``boot.subimg`` entry if only flashing ``spi_suboot.bin``.
@@ -149,7 +122,7 @@ Flash the ``spi_suboot.bin`` to slots A and B.
     usb start; fatload usb 0 0x10000000 spi_suboot.bin
     sf probe;
     sf erase 0 0x200000; sf write 0x10000000 0 $filesize;
-    sf erase 0x200000 0x200000;sf write 0x10000000 0x200000 $filesize;
+    sf erase 0x200000 0x200000; sf write 0x10000000 0x200000 $filesize;
 
 Flash the ``boot.subimg`` to slots A and B.
 
@@ -157,8 +130,8 @@ Flash the ``boot.subimg`` to slots A and B.
 
     usb start; fatload usb 0  0x10000000 boot.subimg
     sf probe;
-    sf erase 0x400000 0xE00000;sf write 0x10000000 0x400000 $filesize;
-    sf erase 0x1200000 0xE00000;sf write 0x10000000 0x1200000 $filesize; //For 32MB SPI NOR only
+    sf erase 0x400000 0xE00000; sf write 0x10000000 0x400000 $filesize;
+    sf erase 0x1200000 0xE00000; sf write 0x10000000 0x1200000 $filesize; //For 32MB SPI NOR only
 
 Flashing Image from an External USB Drive on SL2610
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
